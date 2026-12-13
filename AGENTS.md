@@ -54,7 +54,8 @@ uv sync --extra test --extra dev
 .venv/bin/ruff format .
 ```
 
-**Required before commit**: `pytest` and `ruff check` both green.
+**Required before commit**: `pytest`, `ruff check` and `ruff format --check`
+all green.
 A type checker (`mypy` / `pyright`) is intentionally not configured at this
 size — if you want to add one, first verify it does not conflict with the
 "minimum dependencies" principle.
