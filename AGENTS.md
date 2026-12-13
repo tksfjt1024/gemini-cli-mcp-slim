@@ -45,7 +45,7 @@ inform every design choice; **default toward auditability**.
 
 `uv` is the local development driver (with `.venv/`); Docker is not used. CI
 (`.github/workflows/ci.yml`) installs the same `optional-dependencies` groups
-via `pip`, so local and CI use the same dependency set.
+via `pip`.
 
 ```bash
 uv sync --extra test --extra dev
