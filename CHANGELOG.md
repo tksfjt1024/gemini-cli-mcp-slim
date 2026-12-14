@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.2] - 2026-12-13
+## [0.1.2] - 2026-12-14
+
+This is the final release. The project is no longer maintained.
 
 ### Fixed
 - Bounded the `mcp` requirement to `>=1.0.0,<2`. MCP Python SDK 2.0.0 removed
@@ -17,6 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   no attribute 'list_tools'`. Environments already holding 1.x (through a
   lockfile or an existing virtualenv) kept working, which is why the failure
   surfaced only in fresh installs such as `uvx gemini-cli-mcp-slim`.
+
+### Changed
+- `README.md`: a notice at the top says that since June 18, 2026, Gemini CLI
+  no longer serves free-tier, Google AI Pro, or Google AI Ultra users, which
+  authentication methods still work, that Google directs those users to
+  Antigravity CLI (wrapped by `antigravity-cli-mcp-slim`), and that this
+  project is no longer maintained.
+- `pyproject.toml`: the `Development Status` classifier is now `7 - Inactive`.
 
 ## [0.1.1] - 2026-05-08
 
