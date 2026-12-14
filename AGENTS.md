@@ -29,8 +29,14 @@ inform every design choice; **default toward auditability**.
   end-to-end in 30 minutes. If a feature would meaningfully grow this size,
   prefer **dropping or omitting** the feature over splitting the file.
 - **Minimum dependencies**: `[project].dependencies` in `pyproject.toml` is
-  **`mcp>=1.0.0` only**. Adding a direct dependency expands supply-chain
-  surface; always check whether the standard library can do the job first.
+  **`mcp` only**, bounded to `>=1.0.0,<2`. Adding a direct dependency expands
+  supply-chain surface; always check whether the standard library can do the job
+  first. The upper bound is load-bearing rather than cautious: MCP Python SDK
+  2.0.0 dropped the low-level `Server.list_tools()` / `Server.call_tool()`
+  decorators this server is built on, so an unbounded requirement lets a fresh
+  install resolve to 2.x and die at import. Raise it only in the same change that
+  migrates to the v2 API — the PyPI descriptions of mcp 2.0.0 and of the v1.x
+  maintenance release 1.30.0 ask v1 consumers to keep `<2` until they migrate.
 - **Forward-compatible**: known flags are typed parameters; unknown / rare
   flags flow through `extra_args: string[]` verbatim. The server should not
   need to be re-released every time the upstream `gemini` CLI grows a new flag.
@@ -45,17 +51,17 @@ inform every design choice; **default toward auditability**.
 
 `uv` is the local development driver (with `.venv/`); Docker is not used. CI
 (`.github/workflows/ci.yml`) installs the same `optional-dependencies` groups
-via `pip`, so local and CI use the same dependency set.
+via `pip`.
 
 ```bash
-uv sync --extra test --extra dev      # local (uses uv.lock)
-pip install -e ".[test,dev]"          # mirrors CI
+uv sync --extra test --extra dev
 .venv/bin/pytest tests/ -v
 .venv/bin/ruff check .
 .venv/bin/ruff format .
 ```
 
-**Required before commit**: `pytest` and `ruff check` both green.
+**Required before commit**: `pytest`, `ruff check` and `ruff format --check`
+all green.
 A type checker (`mypy` / `pyright`) is intentionally not configured at this
 size — if you want to add one, first verify it does not conflict with the
 "minimum dependencies" principle.

@@ -2,6 +2,12 @@
 
 A thin, auditable [MCP](https://modelcontextprotocol.io) server wrapping the [Gemini CLI](https://github.com/google-gemini/gemini-cli).
 
+> **Gemini CLI no longer serves free-tier, Google AI Pro, or Google AI Ultra users, so this server can't be used with those plans.** On June 18, 2026, Gemini CLI stopped serving requests for Google AI Pro and Ultra subscribers and for those using it free of charge ([announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/), [status](https://github.com/google-gemini/gemini-cli/discussions/28017)). As of December 2026, Gemini CLI itself has not been discontinued, and whether you can use it depends on how it authenticates: it still works with a paid Gemini API key or Gemini Enterprise Agent Platform API key, and with an existing Gemini Code Assist Standard or Enterprise subscription. Those subscriptions have not been available for new purchase since October 9, 2026; annual subscriptions can auto-renew until January 31, 2027, and monthly ones until December 31, 2027 ([details](https://docs.cloud.google.com/gemini/docs/codeassist/sunset)).
+>
+> **If you used Gemini CLI on one of those plans, Google directs you to Antigravity CLI (`agy`)** ([status](https://github.com/google-gemini/gemini-cli/discussions/28017)). Separately, the author of this project also publishes [antigravity-cli-mcp-slim](https://github.com/tksfjt1024/antigravity-cli-mcp-slim) ([PyPI](https://pypi.org/project/antigravity-cli-mcp-slim/)), a thin MCP server for `agy`.
+>
+> **This project is no longer maintained.** Version 0.1.2 is the final release, and the GitHub repository is archived (read-only) as of this release.
+
 [![PyPI version](https://img.shields.io/pypi/v/gemini-cli-mcp-slim.svg)](https://pypi.org/project/gemini-cli-mcp-slim/)
 [![Python versions](https://img.shields.io/pypi/pyversions/gemini-cli-mcp-slim.svg)](https://pypi.org/project/gemini-cli-mcp-slim/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -20,7 +26,7 @@ Existing Gemini MCP servers tend to either hide the underlying CLI behind opaque
 
 ## Installation
 
-Requires the `gemini` CLI to be installed and on `$PATH` (or pointed to via `$GEMINI_CMD`).
+Requires the `gemini` CLI to be installed and on `$PATH` (or pointed to via `$GEMINI_CMD`), and authenticated with a method that still works (see the notice above).
 
 ```bash
 # Run directly without installing
